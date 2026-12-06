@@ -1,0 +1,17 @@
+services:
+  watchtower:
+    image: ${WATCHTOWER_IMAGE:-docker.io/nickfedor/watchtower}:${WATCHTOWER_VERSION:-latest}
+    container_name: watchtower
+    restart: unless-stopped
+    # Needed on SELinux hosts (Fedora/RHEL/Alma) to access the socket
+    security_opt:
+      - label=disable
+    volumes:
+      - ${PODMAN_SOCK}:/var/run/docker.sock
+    environment:
+      - TZ=${TZ:-Asia/Phnom_Penh}
+      - WATCHTOWER_CLEANUP=${WATCHTOWER_CLEANUP:-true}
+      - WATCHTOWER_SCHEDULE=${WATCHTOWER_SCHEDULE:-0 0 4 * * *}
+      - WATCHTOWER_LABEL_ENABLE=${WATCHTOWER_LABEL_ENABLE:-true}
+      - WATCHTOWER_MONITOR_ONLY=${WATCHTOWER_MONITOR_ONLY:-false}
+      - WATCHTOWER_NOTIFICATION_URL=${WATCHTOWER_NOTIFICATION_URL:-}

@@ -1,0 +1,10 @@
+# Demo target: opted in to Watchtower through the label
+services:
+  demo-web:
+    image: docker.io/library/nginx:latest
+    container_name: demo-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
